@@ -1,0 +1,13 @@
+{
+  "name": "persona-pack",
+  "repository": { "type": "git", "url": "git+https://github.com/Artificial-Persona/persona-pack.git" },
+  "homepage": "https://github.com/Artificial-Persona/persona-pack#readme",
+  "version": "0.1.0",
+  "description": "Preview, install and check the same project skills in Claude Code and Codex.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "persona-pack": "./cli.mjs" },
+  "files": ["cli.mjs", "packs.json", "examples", "test.mjs"],
+  "scripts": { "test": "node --test test.mjs" }
+}

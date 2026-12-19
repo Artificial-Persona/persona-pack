@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "cloudflare",
+    "displayName": "Cloudflare Developer Suite",
+    "skills": [
+      {
+        "name": "cloudflare-workers-best-practices",
+        "content": "---\nname: cloudflare-workers-best-practices\ndescription: Production guidelines for Workers routing, bindings, streaming bodies, secrets, and safe deployments.\n---\n\n# Cloudflare Workers Best Practices\n\n## Account & Deployment Safety\n1. Always confirm the target Cloudflare account ID before making changes or deploying.\n2. Never hardcode API tokens or secrets in configuration files — always bind them as encrypted Worker secrets.\n3. Verify custom domains, routes, and cron triggers after every production deployment.\n\n## Runtime & Performance\n- Stream large request and response bodies directly instead of buffering full payloads in memory.\n- Keep cold-start dependencies minimal and avoid blocking initialization work.\n- Handle upstream timeouts gracefully and return clear, structured HTTP error responses.\n\n## Verification Checklist\n- Run typechecks and automated tests before deploying.\n- Smoke-test live endpoints and verify zero 5xx errors in Workers Observability.\n"
+      },
+      {
+        "name": "cloudflare-dns-and-ssl",
+        "content": "---\nname: cloudflare-dns-and-ssl\ndescription: Checklist for inspecting DNS zones, verifying SPF/DKIM/DMARC records, and executing zero-downtime cutovers.\n---\n\n# Cloudflare DNS & SSL Verification\n\n## Pre-Change Audit\n1. Inspect existing DNS records in the target zone before adding, editing, or deleting any record.\n2. Confirm whether records should be proxied (orange cloud) or DNS-only (required for MX, DKIM, and verification TXT records).\n\n## Email Authentication Checklist\n- Verify SPF TXT record authorizes all sending providers without exceeding 10 DNS lookups.\n- Confirm DKIM TXT/CNAME records match the email provider's exact selector.\n- Ensure a DMARC record (`_dmarc.<domain>`) exists so major inbox providers accept messages reliably.\n"
+      },
+      {
+        "name": "cloudflare-incident-debug",
+        "content": "---\nname: cloudflare-incident-debug\ndescription: Structured triage flow using Cloudflare Observability logs and traces to isolate 5xx errors and latency spikes.\n---\n\n# Cloudflare Incident Triage\n\n1. Query recent Workers Observability logs filtered by status >= 500 or uncaught exceptions.\n2. Correlate failing requests with the most recent deployment timestamp or configuration change.\n3. Inspect downstream fetch latencies and binding errors (KV, R2, D1, Durable Objects).\n4. Summarize root cause, affected endpoints, and a minimal rollback or fix plan before applying changes.\n"
+      }
+    ]
+  },
+  {
+    "slug": "resend",
+    "displayName": "Resend Email & Deliverability",
+    "skills": [
+      {
+        "name": "resend-transactional-email",
+        "content": "---\nname: resend-transactional-email\ndescription: Standards for clean HTML + plain-text transactional emails, reply-to routing, and safe sending checks.\n---\n\n# Resend Transactional Email Playbook\n\n## Sending Standards\n- Always include both clean HTML and readable plain-text (`text`) bodies.\n- Escape all user-supplied variables before inserting into HTML email templates.\n- Verify the sender domain is verified in Resend before sending to external recipients.\n- Set `reply_to` explicitly on support or contact notifications so replies go straight to the requester.\n\n## Safety\n- Ask for explicit user confirmation before sending emails to real customer addresses or bulk audiences.\n"
+      },
+      {
+        "name": "resend-deliverability-audit",
+        "content": "---\nname: resend-deliverability-audit\ndescription: Workflow to audit verified domains, SPF/DKIM/DMARC alignment, and delivery logs in Resend.\n---\n\n# Resend Deliverability Audit\n\n1. List all configured domains in Resend and check their verification status.\n2. Confirm DKIM, SPF, and DMARC records are active and passing.\n3. Inspect recent bounced or complained deliveries to identify invalid addresses or content triggers.\n4. Recommend targeted fixes before scaling broadcast volume.\n"
+      }
+    ]
+  },
+  {
+    "slug": "stripe-billing",
+    "displayName": "Stripe Billing & Revenue Ops",
+    "skills": [
+      {
+        "name": "stripe-revenue-review",
+        "content": "---\nname: stripe-revenue-review\ndescription: Structured workflow for summarizing MRR, active subscriptions, churn, and failed payments.\n---\n\n# Stripe Revenue & Subscription Review\n\n1. Query active subscriptions, recent invoices, and past-due accounts using read-only Stripe tools.\n2. Break down active MRR by plan tier, highlight upcoming renewals, and flag failed payments needing dunning follow-up.\n3. Present figures in a clean summary table with currency and reporting window clearly labeled.\n"
+      },
+      {
+        "name": "stripe-safe-invoicing",
+        "content": "---\nname: stripe-safe-invoicing\ndescription: Safety rules requiring explicit confirmation before creating invoices, issuing refunds, or altering subscriptions.\n---\n\n# Stripe Financial Action Guardrails\n\n- Never finalize an invoice, charge a card, issue a refund, or cancel a customer subscription without showing the exact customer ID, amount, currency, and action for explicit user approval first.\n- Prefer creating draft invoices or hosted payment links when preparing billing changes for review.\n"
+      }
+    ]
+  },
+  {
+    "slug": "marketing-growth",
+    "displayName": "SEO & Content Growth Pack",
+    "skills": [
+      {
+        "name": "seo-keyword-brief",
+        "content": "---\nname: seo-keyword-brief\ndescription: Build data-backed SEO content briefs using search volume, keyword difficulty, intent, and SERP gaps.\n---\n\n# SEO Keyword & Content Brief\n\n1. Pull primary and secondary keyword metrics (volume, difficulty, search intent) from Ahrefs or Semrush.\n2. Crawl the top 3 ranking pages with Firecrawl to map their H2/H3 structure and content gaps.\n3. Output a structured brief containing:\n   - Target keyword + supporting semantic cluster\n   - Recommended title tag (<= 60 chars) and meta description (<= 155 chars)\n   - Differentiated outline with concrete proof points and internal link suggestions\n"
+      },
+      {
+        "name": "competitor-site-audit",
+        "content": "---\nname: competitor-site-audit\ndescription: Analyze competitor positioning, landing pages, organic traffic drivers, and backlink opportunities.\n---\n\n# Competitor Site & Messaging Audit\n\n1. Pull domain metrics and top organic pages for the target competitor domain.\n2. Scrape key landing pages with Firecrawl to capture hero positioning, pricing tiers, and CTAs.\n3. Summarize strengths, content blind spots, and 3 concrete opportunities to outrank or differentiate.\n"
+      },
+      {
+        "name": "campaign-launch-checklist",
+        "content": "---\nname: campaign-launch-checklist\ndescription: Pre-launch marketing QA covering UTM parameters, landing copy, Open Graph tags, and tracking.\n---\n\n# Campaign Launch QA Checklist\n\n- Verify landing page headline, value proposition, and primary CTA align with ad/email copy.\n- Confirm UTM parameters (`utm_source`, `utm_medium`, `utm_campaign`) are standardized.\n- Check Open Graph title, description, and preview image render cleanly.\n- Test conversion events and form submissions end to end before launching paid spend.\n"
+      }
+    ]
+  }
+]
