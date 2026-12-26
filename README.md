@@ -1,3 +1,15 @@
+<p align="center">
+  <a href="https://artificialpersona.org"><img src="assets/banner.png" alt="Persona Pack: Shared project skills for Claude Code and Codex. Zero drift." width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://artificialpersona.org/docs#plugins">Docs</a> ·
+  <a href="examples/cloudflare.md">Examples</a> ·
+  <a href="https://github.com/Artificial-Persona/artificial-persona-plugins">Plugins</a> ·
+  <a href="https://artificialpersona.org">Artificial Persona</a> ·
+  <a href="LICENSE">MIT License</a>
+</p>
+
 # Persona Pack
 
 Give Claude Code and Codex the same incident checklist. See which copy changed before it changes the next investigation.
