@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://artificialpersona.org"><img src="assets/banner.png" alt="Persona Pack: Shared project skills for Claude Code and Codex. Zero drift." width="100%"></a>
+  <a href="https://artificialpersona.org"><img src="https://raw.githubusercontent.com/Artificial-Persona/persona-pack/HEAD/assets/banner.png" alt="Persona Pack: Shared project skills for Claude Code and Codex. Zero drift." width="100%"></a>
 </p>
 
 <p align="center">
@@ -18,10 +18,10 @@ This standalone CLI bundles ten Markdown skills from the [Artificial Persona cat
 
 ## Try it in an empty directory
 
-Preview from GitHub with one command. npm downloads the release. The preview leaves your project unchanged.
+Preview with one command. npm downloads the package. The preview leaves your project unchanged.
 
 ```sh
-npx -y https://github.com/Artificial-Persona/persona-pack/archive/refs/tags/v0.1.0.tar.gz cloudflare
+npx -y @artificial-persona/pack@0.1.0 cloudflare
 ```
 
 Append `--show` to read the instructions, `--apply` to install or `--check` to verify. To run directly from a checkout or unpacked package, use these equivalent commands.
